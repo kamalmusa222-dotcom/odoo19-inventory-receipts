@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_vendor_claim" model="mail.template">
+        <field name="name">Vendor Claim: Send by email</field>
+        <field name="model_id" ref="model_vendor_claim"/>
+        <field name="subject">{{ object.company_id.name }} - Claim {{ object.name }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="report_template_ids" eval="[(4, ref('vendor_claim.action_report_vendor_claim'))]"/>
+        <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p>Dear <t t-out="object.partner_id.name or ''">Vendor</t>,</p>
+    <p>
+        Please find attached our claim <strong t-out="object.name or ''">VC/2026/0001</strong>
+        <t t-if="object.picking_id">regarding receipt <strong t-out="object.picking_id.name or ''">WH/IN/00001</strong></t>
+        <t t-if="object.purchase_id">(purchase order <t t-out="object.purchase_id.name or ''">P00001</t>)</t>,
+        for a total of <strong t-out="format_amount(object.amount_total, object.currency_id) or ''">$ 100.00</strong>.
+    </p>
+    <p>We kindly ask you to review it and confirm the compensation.</p>
+    <p>Best regards,<br/><t t-out="object.user_id.name or ''">Responsible</t></p>
+</div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

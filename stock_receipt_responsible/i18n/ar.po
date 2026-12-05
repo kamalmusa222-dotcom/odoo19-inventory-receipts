@@ -1,0 +1,73 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+
+#. module: stock_receipt_responsible
+#: model:ir.model.fields,field_description:stock_receipt_responsible.field_stock_picking__receipt_responsible_id
+msgid "Receipt Responsible"
+msgstr "مسؤول الاستلام"
+
+#. module: stock_receipt_responsible
+#: model:ir.model.fields,field_description:stock_receipt_responsible.field_stock_picking__receipt_responsible_phone
+msgid "Responsible Mobile"
+msgstr "جوال مسؤول الاستلام"
+
+#. module: stock_receipt_responsible
+#: model:ir.model.fields,field_description:stock_receipt_responsible.field_stock_picking__receipt_responsible_status
+msgid "Responsible Status"
+msgstr "حالة مسؤول الاستلام"
+
+#. module: stock_receipt_responsible
+#: model:ir.model.fields.selection,name:stock_receipt_responsible.selection__stock_picking__receipt_responsible_status__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: stock_receipt_responsible
+#: model:ir.model.fields.selection,name:stock_receipt_responsible.selection__stock_picking__receipt_responsible_status__inactive
+msgid "Inactive"
+msgstr "غير نشط"
+
+#. module: stock_receipt_responsible
+#: model:ir.model.fields,field_description:stock_receipt_responsible.field_stock_picking__receipt_goods_condition
+#: model_terms:ir.ui.view,arch_db:stock_receipt_responsible.view_picking_search_receipt_responsible
+msgid "Goods Condition"
+msgstr "حالة البضاعة"
+
+#. module: stock_receipt_responsible
+#: model:ir.model.fields,field_description:stock_receipt_responsible.field_stock_picking__receipt_condition_notes
+msgid "Condition Notes"
+msgstr "ملاحظات حالة البضاعة"
+
+#. module: stock_receipt_responsible
+#: model:ir.model.fields.selection,name:stock_receipt_responsible.selection__stock_picking__receipt_goods_condition__good
+msgid "Good"
+msgstr "سليمة"
+
+#. module: stock_receipt_responsible
+#: model:ir.model.fields.selection,name:stock_receipt_responsible.selection__stock_picking__receipt_goods_condition__partial_damage
+msgid "Partially Damaged"
+msgstr "تالفة جزئياً"
+
+#. module: stock_receipt_responsible
+#: model:ir.model.fields.selection,name:stock_receipt_responsible.selection__stock_picking__receipt_goods_condition__damaged
+msgid "Damaged"
+msgstr "تالفة"
+
+#. module: stock_receipt_responsible
+#: model:ir.model.fields.selection,name:stock_receipt_responsible.selection__stock_picking__receipt_goods_condition__missing
+msgid "Missing Items"
+msgstr "ناقصة"
+
+#. module: stock_receipt_responsible
+#: model_terms:ir.ui.view,arch_db:stock_receipt_responsible.view_picking_search_receipt_responsible
+msgid "Goods with Issues"
+msgstr "بضاعة بها مشاكل"
+
+#. module: stock_receipt_responsible
+#: model_terms:ir.ui.view,arch_db:stock_receipt_responsible.view_picking_form_receipt_responsible
+msgid "Describe the damage or the missing items..."
+msgstr "اكتب وصف التلف أو الأصناف الناقصة..."

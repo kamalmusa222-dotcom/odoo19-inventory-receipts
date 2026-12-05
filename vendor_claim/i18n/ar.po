@@ -1,0 +1,477 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261018\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 22:34+0000\n"
+"PO-Revision-Date: 2026-12-05 22:34+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: vendor_claim
+#: model:ir.actions.report,print_report_name:vendor_claim.action_report_vendor_claim
+msgid "'Vendor Claim - %s' % object.name"
+msgstr "'مطالبة مورد - %s' % object.name"
+
+#. module: vendor_claim
+#: model:mail.template,body_html:vendor_claim.mail_template_vendor_claim
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p>Dear <t t-out=\"object.partner_id.name or ''\">Vendor</t>,</p>\n"
+"    <p>\n"
+"        Please find attached our claim <strong t-out=\"object.name or ''\">VC/2026/0001</strong>\n"
+"        <t t-if=\"object.picking_id\">regarding receipt <strong t-out=\"object.picking_id.name or ''\">WH/IN/00001</strong></t>\n"
+"        <t t-if=\"object.purchase_id\">(purchase order <t t-out=\"object.purchase_id.name or ''\">P00001</t>)</t>,\n"
+"        for a total of <strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\">$ 100.00</strong>.\n"
+"    </p>\n"
+"    <p>We kindly ask you to review it and confirm the compensation.</p>\n"
+"    <p>Best regards,<br/><t t-out=\"object.user_id.name or ''\">Responsible</t></p>\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p>السادة <t t-out=\"object.partner_id.name or ''\">Vendor</t> المحترمين،</p>\n"
+"    <p>\n"
+"        تجدون مرفقاً مطالبتنا رقم <strong t-out=\"object.name or ''\">VC/2026/0001</strong>\n"
+"        <t t-if=\"object.picking_id\">بخصوص عملية الاستلام <strong t-out=\"object.picking_id.name or ''\">WH/IN/00001</strong></t>\n"
+"        <t t-if=\"object.purchase_id\">(أمر الشراء <t t-out=\"object.purchase_id.name or ''\">P00001</t>)</t>،\n"
+"        بإجمالي <strong t-out=\"format_amount(object.amount_total, object.currency_id) or ''\">$ 100.00</strong>.\n"
+"    </p>\n"
+"    <p>نرجو منكم مراجعة المطالبة وتأكيد التعويض.</p>\n"
+"    <p>مع التحية،<br/><t t-out=\"object.user_id.name or ''\">Responsible</t></p>\n"
+"</div>"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "<span class=\"o_stat_text\">Credit Note</span>"
+msgstr "<span class=\"o_stat_text\">إشعار دائن</span>"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "<span class=\"o_stat_text\">Receipt</span>"
+msgstr "<span class=\"o_stat_text\">الاستلام</span>"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.report_vendor_claim_document
+msgid "<strong>Claim Type:</strong>"
+msgstr "<strong>نوع المطالبة:</strong>"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.report_vendor_claim_document
+msgid "<strong>Date:</strong>"
+msgstr "<strong>التاريخ:</strong>"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.report_vendor_claim_document
+msgid "<strong>Purchase Order:</strong>"
+msgstr "<strong>أمر الشراء:</strong>"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.report_vendor_claim_document
+msgid "<strong>Receipt:</strong>"
+msgstr "<strong>الاستلام:</strong>"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.report_vendor_claim_document
+msgid "<strong>Total Claimed (untaxed)</strong>"
+msgstr "<strong>إجمالي المطالبة (بدون ضريبة)</strong>"
+
+#. module: vendor_claim
+#. odoo-python
+#: code:addons/vendor_claim/models/vendor_claim.py:0
+msgid "A compensated claim cannot be cancelled."
+msgstr "لا يمكن إلغاء مطالبة تم التعويض عنها."
+
+#. module: vendor_claim
+#: model:ir.model.fields.selection,name:vendor_claim.selection__vendor_claim__state__accepted
+msgid "Accepted"
+msgstr "مقبولة"
+
+#. module: vendor_claim
+#. odoo-python
+#: code:addons/vendor_claim/models/vendor_claim.py:0
+msgid "Add at least one claimed product to %s."
+msgstr "أضف منتجاً واحداً على الأقل إلى المطالبة %s."
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: vendor_claim
+#: model:ir.model.fields.selection,name:vendor_claim.selection__vendor_claim__state__cancel
+msgid "Cancelled"
+msgstr "ملغاة"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim_line__claim_id
+msgid "Claim"
+msgstr "مطالبة"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__claim_type
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_search
+msgid "Claim Type"
+msgstr "نوع المطالبة"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__amount_total
+msgid "Claimed Amount"
+msgstr "مبلغ المطالبة"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__line_ids
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Claimed Products"
+msgstr "المنتجات المطالب بها"
+
+#. module: vendor_claim
+#: model_terms:ir.actions.act_window,help:vendor_claim.action_vendor_claim
+msgid ""
+"Claims are usually created from a receipt whose goods arrived damaged or "
+"incomplete."
+msgstr "تُنشأ المطالبات عادةً من عملية استلام وصلت بضاعتها تالفة أو ناقصة."
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__company_id
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim_line__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: vendor_claim
+#: model:ir.model.fields.selection,name:vendor_claim.selection__vendor_claim__state__compensated
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_search
+msgid "Compensated"
+msgstr "تم التعويض"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Compensated (Replacement / Other)"
+msgstr "تم التعويض (استبدال / أخرى)"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Create Credit Note"
+msgstr "إنشاء إشعار دائن"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.view_picking_form_vendor_claim
+msgid "Create Vendor Claim"
+msgstr "إنشاء مطالبة للمورد"
+
+#. module: vendor_claim
+#: model_terms:ir.actions.act_window,help:vendor_claim.action_vendor_claim
+msgid "Create your first vendor claim"
+msgstr "أنشئ أول مطالبة مورد"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__credit_note_id
+msgid "Credit Note"
+msgstr "إشعار دائن"
+
+#. module: vendor_claim
+#. odoo-python
+#: code:addons/vendor_claim/models/vendor_claim.py:0
+msgid "Credit note %s created."
+msgstr "تم إنشاء الإشعار الدائن %s."
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__currency_id
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim_line__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: vendor_claim
+#: model:ir.model.fields.selection,name:vendor_claim.selection__vendor_claim__claim_type__damaged
+#: model:ir.model.fields.selection,name:vendor_claim.selection__vendor_claim_line__reason__damaged
+msgid "Damaged"
+msgstr "تالفة"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__date
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__description
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim_line__name
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Description"
+msgstr "الوصف"
+
+#. module: vendor_claim
+#: model:ir.model.fields.selection,name:vendor_claim.selection__vendor_claim__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid ""
+"Explain what happened (damage, missing items, photos are in the chatter)..."
+msgstr "اشرح ما حدث (التلف، الأصناف الناقصة، والصور في سجل المحادثة)..."
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Mark as Sent"
+msgstr "تعليم كمرسلة"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid ""
+"Mark this claim as compensated without a credit note (e.g. replacement "
+"goods)?"
+msgstr "تعليم هذه المطالبة كمعوَّضة بدون إشعار دائن (مثلاً استبدال البضاعة)؟"
+
+#. module: vendor_claim
+#: model:ir.model.fields.selection,name:vendor_claim.selection__vendor_claim_line__reason__missing
+msgid "Missing"
+msgstr "ناقصة"
+
+#. module: vendor_claim
+#: model:ir.model.fields.selection,name:vendor_claim.selection__vendor_claim__claim_type__missing
+msgid "Missing Items"
+msgstr "ناقصة"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_search
+msgid "Month"
+msgstr "الشهر"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_search
+msgid "My Claims"
+msgstr "مطالباتي"
+
+#. module: vendor_claim
+#. odoo-python
+#: code:addons/vendor_claim/models/vendor_claim.py:0
+msgid "Only accepted claims can be turned into a credit note."
+msgstr "يمكن إنشاء إشعار دائن للمطالبات المقبولة فقط."
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_search
+msgid "Open"
+msgstr "مفتوحة"
+
+#. module: vendor_claim
+#: model:ir.model.fields.selection,name:vendor_claim.selection__vendor_claim_line__reason__other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: vendor_claim
+#: model:ir.model.fields.selection,name:vendor_claim.selection__vendor_claim__claim_type__partial_damage
+msgid "Partially Damaged"
+msgstr "تالفة جزئياً"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim_line__product_id
+#: model_terms:ir.ui.view,arch_db:vendor_claim.report_vendor_claim_document
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_search
+msgid "Product"
+msgstr "المنتج"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__purchase_id
+msgid "Purchase Order"
+msgstr "أمر الشراء"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim_line__quantity
+#: model_terms:ir.ui.view,arch_db:vendor_claim.report_vendor_claim_document
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Re-send by Email"
+msgstr "إعادة الإرسال بالبريد"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim_line__reason
+#: model_terms:ir.ui.view,arch_db:vendor_claim.report_vendor_claim_document
+msgid "Reason"
+msgstr "السبب"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__picking_id
+msgid "Receipt"
+msgstr "الاستلام"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__receipt_responsible_id
+msgid "Receipt Responsible"
+msgstr "مسؤول الاستلام"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: vendor_claim
+#: model:ir.model.fields.selection,name:vendor_claim.selection__vendor_claim__state__rejected
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_search
+msgid "Rejected"
+msgstr "مرفوضة"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Reset to Draft"
+msgstr "إعادة إلى مسودة"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__user_id
+msgid "Responsible"
+msgstr "المسؤول"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Send by Email"
+msgstr "إرسال بالبريد"
+
+#. module: vendor_claim
+#: model:ir.model.fields.selection,name:vendor_claim.selection__vendor_claim__state__sent
+msgid "Sent to Vendor"
+msgstr "مرسلة للمورد"
+
+#. module: vendor_claim
+#. odoo-python
+#: code:addons/vendor_claim/models/stock_picking.py:0
+msgid "Set the vendor (Receive From) on the receipt first."
+msgstr "حدد المورد (استلام من) في عملية الاستلام أولاً."
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__state
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim_line__price_subtotal
+#: model_terms:ir.ui.view,arch_db:vendor_claim.report_vendor_claim_document
+msgid "Subtotal"
+msgstr "الإجمالي الفرعي"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_search
+msgid "To Compensate"
+msgstr "بانتظار التعويض"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim_line__uom_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim_line__price_unit
+#: model_terms:ir.ui.view,arch_db:vendor_claim.report_vendor_claim_document
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__partner_id
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_search
+msgid "Vendor"
+msgstr "المورد"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Vendor Accepted"
+msgstr "المورد وافق"
+
+#. module: vendor_claim
+#: model:ir.actions.report,name:vendor_claim.action_report_vendor_claim
+#: model:ir.model,name:vendor_claim.model_vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.report_vendor_claim_document
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Vendor Claim"
+msgstr "مطالبة مورد"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_stock_picking__vendor_claim_count
+msgid "Vendor Claim Count"
+msgstr "عدد مطالبات الموردين"
+
+#. module: vendor_claim
+#: model:ir.model,name:vendor_claim.model_vendor_claim_line
+msgid "Vendor Claim Line"
+msgstr "بند مطالبة مورد"
+
+#. module: vendor_claim
+#: model:mail.template,name:vendor_claim.mail_template_vendor_claim
+msgid "Vendor Claim: Send by email"
+msgstr "مطالبة مورد: إرسال بالبريد"
+
+#. module: vendor_claim
+#: model:ir.actions.act_window,name:vendor_claim.action_vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_stock_picking__vendor_claim_ids
+#: model:ir.ui.menu,name:vendor_claim.menu_vendor_claim_purchase
+#: model:ir.ui.menu,name:vendor_claim.menu_vendor_claim_stock
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_list
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_pivot
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_search
+#: model_terms:ir.ui.view,arch_db:vendor_claim.view_picking_form_vendor_claim
+msgid "Vendor Claims"
+msgstr "مطالبات الموردين"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Vendor Rejected"
+msgstr "المورد رفض"
+
+#. module: vendor_claim
+#: model:ir.model.fields,field_description:vendor_claim.field_vendor_claim__vendor_response
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Vendor Response"
+msgstr "رد المورد"
+
+#. module: vendor_claim
+#. odoo-python
+#: code:addons/vendor_claim/models/vendor_claim.py:0
+msgid "Vendor claim %s"
+msgstr "مطالبة مورد %s"
+
+#. module: vendor_claim
+#. odoo-python
+#: code:addons/vendor_claim/models/stock_picking.py:0
+msgid "Vendor claims can only be created from receipts."
+msgstr "يمكن إنشاء مطالبات الموردين من عمليات الاستلام فقط."
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_search
+msgid "Waiting Vendor"
+msgstr "بانتظار رد المورد"
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.report_vendor_claim_document
+msgid "We kindly ask you to review this claim and confirm the compensation."
+msgstr "نرجو منكم مراجعة هذه المطالبة وتأكيد التعويض."
+
+#. module: vendor_claim
+#: model_terms:ir.ui.view,arch_db:vendor_claim.vendor_claim_view_form
+msgid "Write down what the vendor answered..."
+msgstr "اكتب رد المورد هنا..."
+
+#. module: vendor_claim
+#. odoo-python
+#: code:addons/vendor_claim/models/vendor_claim.py:0
+msgid "You can only delete draft or cancelled claims."
+msgstr "يمكن حذف المطالبات المسودة أو الملغاة فقط."
+
+#. module: vendor_claim
+#: model:mail.template,subject:vendor_claim.mail_template_vendor_claim
+msgid "{{ object.company_id.name }} - Claim {{ object.name }}"
+msgstr "{{ object.company_id.name }} - مطالبة {{ object.name }}"

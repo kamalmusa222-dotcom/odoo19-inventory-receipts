@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_receipt_responsible" model="ir.ui.view">
+        <field name="name">stock.picking.form.receipt.responsible</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='backorder_id']" position="before">
+                <field name="receipt_responsible_id"
+                       invisible="picking_type_code != 'incoming'"
+                       readonly="state in ['cancel', 'done']"
+                       options="{'no_create': True}"/>
+                <field name="receipt_responsible_phone" widget="phone"
+                       invisible="picking_type_code != 'incoming' or not receipt_responsible_id"
+                       readonly="state in ['cancel', 'done']"/>
+                <field name="receipt_responsible_status" widget="badge"
+                       invisible="picking_type_code != 'incoming' or not receipt_responsible_id"
+                       decoration-success="receipt_responsible_status == 'active'"
+                       decoration-danger="receipt_responsible_status == 'inactive'"/>
+            </xpath>
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="receipt_goods_condition" widget="selection_badge"
+                       invisible="picking_type_code != 'incoming'"
+                       readonly="state == 'cancel'"/>
+                <field name="receipt_condition_notes"
+                       placeholder="Describe the damage or the missing items..."
+                       invisible="picking_type_code != 'incoming' or receipt_goods_condition in (False, 'good')"
+                       readonly="state == 'cancel'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="vpicktree_receipt_responsible" model="ir.ui.view">
+        <field name="name">stock.picking.list.receipt.responsible</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="receipt_responsible_id" optional="hide" widget="many2one_avatar_employee"/>
+                <field name="receipt_goods_condition" optional="hide" widget="badge"
+                       decoration-success="receipt_goods_condition == 'good'"
+                       decoration-warning="receipt_goods_condition == 'partial_damage'"
+                       decoration-danger="receipt_goods_condition == 'damaged'"
+                       decoration-info="receipt_goods_condition == 'missing'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_search_receipt_responsible" model="ir.ui.view">
+        <field name="name">stock.picking.search.receipt.responsible</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="receipt_responsible_id"/>
+            </xpath>
+            <xpath expr="//search" position="inside">
+                <filter string="Goods with Issues" name="receipt_goods_issues"
+                        domain="[('receipt_goods_condition', 'in', ('partial_damage', 'damaged', 'missing'))]"/>
+                <filter string="Goods Condition" name="groupby_receipt_goods_condition"
+                        context="{'group_by': 'receipt_goods_condition'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

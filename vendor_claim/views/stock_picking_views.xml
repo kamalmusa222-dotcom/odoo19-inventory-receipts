@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_vendor_claim" model="ir.ui.view">
+        <field name="name">stock.picking.form.vendor.claim</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_vendor_claim" type="object" string="Create Vendor Claim"
+                        class="btn-warning"
+                        invisible="picking_type_code != 'incoming' or state == 'cancel' or receipt_goods_condition in (False, 'good') or vendor_claim_count"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_vendor_claims" type="object" class="oe_stat_button"
+                        icon="fa-exclamation-triangle" invisible="not vendor_claim_count">
+                    <field name="vendor_claim_count" widget="statinfo" string="Vendor Claims"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

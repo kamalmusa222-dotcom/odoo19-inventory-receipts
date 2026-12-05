@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vendor_claim_stock_user,vendor.claim stock user,model_vendor_claim,stock.group_stock_user,1,1,1,0
+access_vendor_claim_stock_manager,vendor.claim stock manager,model_vendor_claim,stock.group_stock_manager,1,1,1,1
+access_vendor_claim_purchase_user,vendor.claim purchase user,model_vendor_claim,purchase.group_purchase_user,1,1,1,0
+access_vendor_claim_purchase_manager,vendor.claim purchase manager,model_vendor_claim,purchase.group_purchase_manager,1,1,1,1
+access_vendor_claim_line_stock_user,vendor.claim.line stock user,model_vendor_claim_line,stock.group_stock_user,1,1,1,1
+access_vendor_claim_line_purchase_user,vendor.claim.line purchase user,model_vendor_claim_line,purchase.group_purchase_user,1,1,1,1

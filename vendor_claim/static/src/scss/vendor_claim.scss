@@ -1,0 +1,36 @@
+// One colour per claim type on the claim form (selection_badge widget),
+// same colours as the goods condition on receipts.
+$vc-claim-type-colors: (
+    "partial_damage": #fd7e14,
+    "damaged": #dc3545,
+    "missing": #0d6efd,
+);
+
+.o_field_widget[name="claim_type"] {
+    @each $key, $color in $vc-claim-type-colors {
+        .o_selection_badge[value='"#{$key}"'] {
+            color: $color;
+            background-color: transparent;
+            border: 1px solid $color;
+
+            &:hover {
+                background-color: rgba($color, 0.12);
+            }
+
+            &.active {
+                color: #fff;
+                background-color: $color;
+                border-color: $color;
+            }
+        }
+
+        // Read-only display (claim no longer in draft).
+        span[raw-value='"#{$key}"'],
+        span[raw-value="#{$key}"] {
+            color: #fff;
+            background-color: $color;
+            padding: 0.25rem 0.6rem;
+            border-radius: 1rem;
+        }
+    }
+}

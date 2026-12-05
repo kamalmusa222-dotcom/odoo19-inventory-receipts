@@ -1,0 +1,35 @@
+// One colour per goods condition on the receipt form (selection_badge widget).
+// The widget renders each option with value='"<key>"' (JSON-stringified).
+$rr-goods-colors: (
+    "good": #28a745,
+    "partial_damage": #fd7e14,
+    "damaged": #dc3545,
+    "missing": #0d6efd,
+);
+
+.o_field_widget[name="receipt_goods_condition"] {
+    @each $key, $color in $rr-goods-colors {
+        .o_selection_badge[value='"#{$key}"'] {
+            color: $color;
+            background-color: transparent;
+            border: 1px solid $color;
+
+            &:hover {
+                background-color: rgba($color, 0.12);
+            }
+
+            &.active {
+                color: #fff;
+                background-color: $color;
+                border-color: $color;
+            }
+        }
+
+        // Read-only display (e.g. cancelled receipt).
+        span[raw-value='"#{$key}"'],
+        span[raw-value="#{$key}"] {
+            color: $color;
+            font-weight: bold;
+        }
+    }
+}
